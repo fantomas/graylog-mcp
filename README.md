@@ -21,6 +21,7 @@ Configure one or more Graylog instances using numbered env vars:
 | `GRAYLOG_BASE_URL_INSTANCE_N` | yes | Graylog base URL for instance N |
 | `GRAYLOG_API_TOKEN_INSTANCE_N` | yes | API token for instance N |
 | `GRAYLOG_LABEL_INSTANCE_N` | no | Human-readable label (default: `instance_N`) |
+| `GRAYLOG_STREAM_ID_INSTANCE_N` | no | Restrict searches to a specific stream ID. Useful when the API token only has stream-level read permissions and global search returns 403. |
 
 Replace `N` with `1`, `2`, `3`, … to register as many instances as needed. Only instances with both `BASE_URL` and `API_TOKEN` set will be active.
 
@@ -131,6 +132,7 @@ Parameters:
 - Ensure at least `GRAYLOG_BASE_URL_INSTANCE_1` and `GRAYLOG_API_TOKEN_INSTANCE_1` are set.
 - Verify Node.js 18+ is installed.
 - Set `DEBUG=true` in the env to enable verbose logging to stderr.
+- If searches return **403 Not authorized**, your API token may only have stream-level read access rather than global search permissions. Set `GRAYLOG_STREAM_ID_INSTANCE_N` to your target stream's ID to scope the search to that stream.
 
 ## License
 

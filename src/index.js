@@ -28,9 +28,11 @@ function loadInstances() {
                       ?? null;
         const label    = process.env[`GRAYLOG_LABEL_INSTANCE_${i}`]
                       ?? `instance_${i}`;
+        const streamId = process.env[`GRAYLOG_STREAM_ID_INSTANCE_${i}`]
+                      ?? null;
 
         if (baseUrl && apiToken) {
-            instances.push({ label, baseUrl, apiToken });
+            instances.push({ label, baseUrl, apiToken, streamId });
         }
     }
 
@@ -153,13 +155,18 @@ async function fetchGraylogMessages(request) {
     const fields                   = args.fields ?? '*';
 
     try {
+        const searchParams = {
+            query,
+            range: searchTimeRangeInSeconds,
+            limit: searchCountLimit,
+            fields,
+        };
+        if (instance.streamId) {
+            searchParams.filter = `streams:${instance.streamId}`;
+        }
+
         const response = await axios.get(`${instance.baseUrl}/api/search/universal/relative`, {
-            params: {
-                query,
-                range: searchTimeRangeInSeconds,
-                limit: searchCountLimit,
-                fields,
-            },
+            params: searchParams,
             headers: {
                 'Accept': 'application/json',
             },
